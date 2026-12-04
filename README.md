@@ -1,41 +1,46 @@
-# Homeostatic resilience after synaptic loss
+# Tunable assemblies under virtual neuronal attack
 
-Code accompanying:
+Version 1.0.0: reproducible code for the frozen-weight neuronal-removal benchmark.
+This release supersedes the earlier synapse-loss/scaling archive for the current
+Biological Cybernetics Journal Club. The manuscript is maintained separately.
 
-Vergani, A. A. *What does homeostasis preserve after synaptic loss?* Biological Cybernetics, Journal Club — **Submitted**.
+## Run from scratch
 
-## Contents
-
-`project_sources_results.zip` contains only simulation and analysis code, dependency requirements and reproduction instructions. No manuscript, LaTeX source or paper PDF is included.
-
-## Reproduction
-
-Extract the archive into a clean directory, then run:
+Extract `project_sources_results.zip` into a clean directory, then run:
 
 ```bash
-python -m pip install -r requirements.txt
-python scripts/fetch_upstream.py
-export OPENBLAS_NUM_THREADS=1
-export OMP_NUM_THREADS=1
-export MPLCONFIGDIR=/tmp/miller-mpl
-python repos/extension/meanfield.py
-python repos/extension/validate.py
-python repos/extension/original_spiking.py
-python repos/extension/run_fullsize.py
-python repos/extension/finalize.py
-python repos/extension/scaling_control.py
-python repos/extension/report_scaling.py
-python repos/extension/plot_results.py
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python reproduce.py all --workers 4
 ```
 
-Full spiking simulations require substantial computation. Generated matrices and outputs are not versioned in this repository. The analysis tests permanent random E-to-E synapse loss with frozen weights, Miller plasticity and idealized global E-to-E endpoint scaling. Input-response recovery is not a measurement of memory or task performance.
+The script fetches two hash-verified files from Miller's pinned public source,
+reconstructs all 60 networks and runs 540 frozen null/probe pairs. It produces
+seed-level outputs, bootstrap intervals and the four-panel figure. Protocol,
+validation details and separate-stage commands are in the archive's README.
 
-## Upstream attribution
+Validation: all 540 recomputed paired assays agree exactly with the original
+recorded arrays; the resulting figure is pixel-identical. Twelve reference
+tests also pass in a fresh isolated Python environment.
 
-Miller MC, Miehl C, Doiron B (2026). Homeostatic Plasticity Enables Stable Yet Tunable Neuronal Assemblies. PRX Life 4:043013. https://doi.org/10.1103/b6tm-8q3d
+This repository contains only code, configuration, dependency locks and
+documentation. Manuscript LaTeX/PDF, cover letter and seed-level outputs are
+not uploaded. Supplementary Software S1 is supplied separately to reviewers.
+The repository remains private during review. No journal submission is made
+by updating this repository.
 
-Original source: https://github.com/MikiMiller95/Homeostatic-Tunable-Assemblies
+## Sources
+
+Miller MC, Miehl C, Doiron B (2026), Homeostatic Plasticity Enables Stable Yet
+Tunable Neuronal Assemblies, PRX Life 4:043013. https://doi.org/10.1103/b6tm-8q3d
+
+Original code: https://github.com/MikiMiller95/Homeostatic-Tunable-Assemblies
 
 Pinned commit: e949ae7e976ee0e90a27fb5c1eb487fa40462d88.
+Upstream code is fetched from the original source; no upstream relicensing or
+blanket open-source license is asserted.
 
-The fetch script retrieves the original source directly. No explicit upstream license was found in the downloaded manifest; no relicensing is asserted. No blanket open-source license is assigned to this working code. AI assisted with code implementation and analysis; author verification remains necessary.
+Attack-order adaptation: Argiris, Stern & Habeck (2026),
+https://doi.org/10.1162/IMAG.a.1065. This is a synaptic-network adaptation, not
+a replication of the BOLD-network or clinical analysis.
